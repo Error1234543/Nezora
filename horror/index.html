@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080305">
+<title>THE HOLLOW — CSS Horror Character</title>
+<style>
+:root{color-scheme:dark;--red:#ff1738;--blood:#8d001b;--ink:#080305}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;overflow:hidden;background:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+body{min-height:100svh;position:relative;color:#eee;background:radial-gradient(ellipse at 50% 72%,#310610 0%,#16050b 38%,#080305 76%)}
+.scene{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
+.scene:before{content:"";position:absolute;inset:-20%;z-index:-3;background:radial-gradient(ellipse at 50% 70%,#4b0715 0,transparent 48%),radial-gradient(ellipse at 15% 30%,#24040d 0,transparent 35%);animation:ambient 5s ease-in-out infinite alternate}
+.scene:after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.15;background:repeating-linear-gradient(0deg,transparent 0 3px,#ff253a 4px,transparent 5px 7px);mix-blend-mode:screen}
+.topline{position:absolute;top:clamp(18px,4vw,42px);left:0;right:0;text-align:center;z-index:8;padding:0 14px}
+.kicker{font-size:10px;letter-spacing:.42em;color:#d54a5d;text-transform:uppercase}
+h1{margin:9px 0 0;font-size:clamp(27px,6vw,56px);letter-spacing:.18em;font-weight:900;text-shadow:0 0 18px #9d001e}
+.subtitle{font-size:11px;letter-spacing:.18em;color:#a17c83;margin-top:8px}
+.floor{position:absolute;bottom:0;left:-10%;width:120%;height:25%;background:linear-gradient(0deg,#030203 0%,#100309 52%,transparent 100%);border-top:1px solid #4b101c;box-shadow:0 -20px 60px #39071355;z-index:-1}
+.fog{position:absolute;z-index:1;left:-30%;right:-30%;bottom:5%;height:34%;filter:blur(22px);opacity:.38;background:radial-gradient(ellipse at 20% 50%,#8e2034aa,transparent 48%),radial-gradient(ellipse at 75% 40%,#b52b40aa,transparent 45%);animation:fog 11s ease-in-out infinite alternate}
+.fog.f2{bottom:14%;opacity:.19;animation-duration:17s;animation-direction:alternate-reverse}
+.light{position:absolute;z-index:0;inset:0;background:radial-gradient(ellipse at 50% 52%,#ff17381b,transparent 42%);animation:lightPulse 3.8s steps(2,end) infinite}
+#embers{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.walker{position:absolute;z-index:4;left:0;bottom:13%;width:clamp(170px,24vw,270px);height:clamp(300px,48vw,430px);transform-origin:center bottom;animation:cross 13s linear infinite;cursor:pointer;filter:drop-shadow(0 0 17px #7d071d88);touch-action:manipulation}
+.walker.facing-left{transform:scaleX(-1)}
+.figure{position:relative;width:100%;height:100%;animation:bob .58s ease-in-out infinite alternate}
+.head{position:absolute;z-index:4;left:31%;top:2%;width:39%;height:29%;border-radius:48% 48% 43% 43%;background:radial-gradient(ellipse at 48% 30%,#343039 0,#17151c 44%,#070609 78%);border:1px solid #4b3039;box-shadow:inset 8px -9px 16px #000,0 0 20px #6b0a20;animation:tilt 3.1s ease-in-out infinite}
+.head:before{content:"";position:absolute;inset:9% 13%;border-radius:48%;background:repeating-linear-gradient(135deg,transparent 0 8px,#5b2630 9px,#09070b 11px 17px);opacity:.32}
+.crack{position:absolute;top:9%;left:48%;width:2px;height:35%;background:#7e3543;transform:rotate(18deg);box-shadow:0 0 6px #a90024}
+.eye{position:absolute;top:48%;width:21%;height:9%;background:#ff183b;border-radius:50%;box-shadow:0 0 7px 3px #ff1738,0 0 22px 8px #c90028;animation:eyes 2.4s infinite}
+.eye.left{left:17%}.eye.right{right:17%;animation-delay:.4s}
+.mouth{position:absolute;left:34%;top:68%;width:34%;height:12%;border-bottom:4px solid #7b2434;border-radius:0 0 50% 50%;filter:drop-shadow(0 0 5px #a00020)}
+.neck{position:absolute;z-index:2;top:27%;left:43%;width:15%;height:12%;background:linear-gradient(90deg,#070609,#30252b,#08070a);border-radius:20%}
+.torso{position:absolute;z-index:3;top:33%;left:26%;width:49%;height:39%;border-radius:40% 40% 24% 25%;background:radial-gradient(ellipse at 50% 20%,#3a3035,#17151a 52%,#050407 85%);border:1px solid #49303a;clip-path:polygon(17% 0,83% 0,100% 88%,76% 100%,25% 100%,0 86%);box-shadow:inset 0 0 28px #000}
+.torso:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(112deg,transparent 0 12px,#5c2632 13px,transparent 15px 23px);opacity:.22}
+.rib{position:absolute;left:22%;right:22%;height:4px;border-bottom:2px solid #5b4249;border-radius:50%;opacity:.55}
+.r1{top:30%}.r2{top:42%}.r3{top:54%}
+.arm{position:absolute;z-index:2;top:34%;width:13%;height:42%;background:linear-gradient(90deg,#070609,#29232a 48%,#080609);border:1px solid #39232b;border-radius:45%;transform-origin:50% 8%;box-shadow:inset 0 0 13px #000}
+.arm:after{content:"";position:absolute;bottom:-13%;left:5%;width:90%;height:24%;background:#17131a;border-radius:40%;clip-path:polygon(0 0,100% 0,85% 100%,67% 25%,50% 100%,33% 25%,15% 100%)}
+.arm.left{left:17%;transform:rotate(16deg);animation:armL .58s ease-in-out infinite alternate}
+.arm.right{right:17%;transform:rotate(-16deg);animation:armR .58s ease-in-out infinite alternate}
+.leg{position:absolute;z-index:1;top:66%;width:18%;height:31%;background:linear-gradient(90deg,#050407,#29232a 50%,#070609);border:1px solid #39242d;border-radius:18% 18% 28% 28%;transform-origin:50% 8%}
+.leg.left{left:31%;animation:legL .58s ease-in-out infinite alternate}
+.leg.right{right:31%;animation:legR .58s ease-in-out infinite alternate}
+.foot{position:absolute;bottom:-2%;left:-20%;width:145%;height:15%;background:#09070a;border-radius:50% 35% 15% 15%;border-bottom:2px solid #5d1a2a}
+.shadow{position:absolute;z-index:0;bottom:9%;left:20%;width:60%;height:5%;border-radius:50%;background:#000;filter:blur(9px);animation:shadow .58s ease-in-out infinite alternate}
+.walker:hover,.walker:focus-visible{filter:drop-shadow(0 0 26px #ff1744);outline:none}
+.walker:hover .eye,.walker:focus-visible .eye,.walker.active .eye{box-shadow:0 0 12px 6px #ff1738,0 0 38px 14px #ff002f;animation-duration:.35s}
+.walker.glitch{animation:cross 13s linear infinite,glitch .18s steps(2,end) 2}
+.walker.scare{animation:none!important;left:50%;bottom:50%;width:min(78vw,520px);height:min(120vw,650px);transform:translate(-50%,50%) scale(1.15)!important;z-index:9;filter:drop-shadow(0 0 35px #ff002f);transition:width .05s}
+.walker.scare .figure{animation:scareTilt .3s steps(2,end) infinite}
+.hint{position:absolute;z-index:8;bottom:24px;left:0;right:0;text-align:center;color:#9b747c;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:0 12px}
+.hint strong{color:#e34a60;font-weight:700}
+.flash{position:absolute;z-index:10;inset:0;pointer-events:none;background:#ff1230;opacity:0}
+.flash.on{animation:flash .28s steps(2,end)}
+@keyframes cross{0%{left:-22%;transform:scaleX(1)}48%{left:82%;transform:scaleX(1)}50%{left:82%;transform:scaleX(-1)}98%{left:-22%;transform:scaleX(-1)}100%{left:-22%;transform:scaleX(1)}}
+@keyframes bob{to{transform:translateY(-10px) rotate(1deg)}}
+@keyframes tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(8deg) translateY(2px)}}
+@keyframes eyes{0%,18%,22%,58%,62%,100%{opacity:1}20%,60%{opacity:.08}80%{opacity:.65}}
+@keyframes armL{to{transform:rotate(-34deg)}}
+@keyframes armR{to{transform:rotate(34deg)}}
+@keyframes legL{to{transform:rotate(30deg)}}
+@keyframes legR{to{transform:rotate(-30deg)}}
+@keyframes shadow{to{transform:scaleX(.7);opacity:.55}}
+@keyframes fog{to{transform:translateX(18%) scaleY(1.2);opacity:.2}}
+@keyframes ambient{to{transform:scale(1.13);opacity:.6}}
+@keyframes lightPulse{0%,100%{opacity:.45}50%{opacity:.12}53%{opacity:.7}55%{opacity:.2}}
+@keyframes glitch{0%{filter:hue-rotate(0) drop-shadow(0 0 18px red)}50%{filter:hue-rotate(90deg) drop-shadow(5px 0 20px red);translate:5px 0}100%{translate:-4px 0}}
+@keyframes scareTilt{0%{transform:rotate(-9deg) scale(1.04)}50%{transform:rotate(9deg) scale(1.12)}100%{transform:rotate(-5deg) scale(1.02)}}
+@keyframes flash{0%{opacity:.5}100%{opacity:0}}
+@media(max-width:600px){.walker{bottom:17%;width:190px;height:320px}.topline{top:24px}.hint{bottom:16px;font-size:9px}.fog{height:28%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:8s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="scene" id="scene">
+  <div class="light"></div><canvas id="embers" aria-hidden="true"></canvas>
+  <div class="fog"></div><div class="fog f2"></div><div class="floor"></div>
+  <header class="topline"><div class="kicker">An original CSS horror experiment</div><h1>THE HOLLOW</h1><div class="subtitle">DON'T LET IT SEE YOU</div></header>
+  <div class="shadow"></div>
+  <div class="walker" id="walker" role="button" tabindex="0" aria-label="Interact with the horror character">
+    <div class="figure">
+      <div class="arm left"></div><div class="arm right"></div>
+      <div class="leg left"><div class="foot"></div></div><div class="leg right"><div class="foot"></div></div>
+      <div class="torso"><i class="rib r1"></i><i class="rib r2"></i><i class="rib r3"></i></div>
+      <div class="neck"></div>
+      <div class="head"><i class="crack"></i><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i></div>
+    </div>
+  </div>
+  <div class="hint"><strong>Hover / tap the figure</strong> · sound begins after interaction</div>
+  <div class="flash" id="flash"></div>
+</main>
+<script>
+(() => {
+  "use strict";
+  const walker = document.getElementById("walker");
+  const scene = document.getElementById("scene");
+  const flash = document.getElementById("flash");
+  const canvas = document.getElementById("embers");
+  const ctx = canvas.getContext("2d");
+  let audioContext = null;
+  let scareTimer = 0;
+  let particles = [];
+  let lastWidth = 0, lastHeight = 0;
+
+  // Small procedural ember field; no image or external asset required.
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    lastWidth = window.innerWidth; lastHeight = window.innerHeight;
+    canvas.width = Math.round(lastWidth * dpr);
+    canvas.height = Math.round(lastHeight * dpr);
+    canvas.style.width = lastWidth + "px";
+    canvas.style.height = lastHeight + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    particles = Array.from({length: Math.min(65, Math.floor(lastWidth / 7))}, () => makeParticle(true));
+  }
+  function makeParticle(randomY = false) {
+    return {x:Math.random()*lastWidth,y:randomY?Math.random()*lastHeight:lastHeight+10,
+      r:Math.random()*2+0.6,vx:(Math.random()-.5)*.45,vy:-(Math.random()*.8+.25),
+      life:Math.random()*100,alpha:Math.random()*.65+.15};
+  }
+  function drawEmbers() {
+    ctx.clearRect(0,0,lastWidth,lastHeight);
+    for(let i=0;i<particles.length;i++){
+      const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.life+=1;
+      const a=p.alpha*(.65+.35*Math.sin(p.life*.06));
+      ctx.beginPath();ctx.fillStyle="rgba(255,45,67,"+a+")";ctx.shadowBlur=12;ctx.shadowColor="#ff1738";
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+      if(p.y < -15 || p.x < -20 || p.x > lastWidth+20) particles[i]=makeParticle();
+    }
+    requestAnimationFrame(drawEmbers);
+  }
+  resizeCanvas(); window.addEventListener("resize",resizeCanvas,{passive:true}); drawEmbers();
+
+  // Generate a short synthetic glitch tone only after a user gesture.
+  function glitchSound() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if(!AudioCtx) return;
+      if(!audioContext) audioContext = new AudioCtx();
+      if(audioContext.state === "suspended") audioContext.resume();
+      const now = audioContext.currentTime;
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const filter = audioContext.createBiquadFilter();
+      osc.type = "sawtooth"; osc.frequency.setValueAtTime(115,now);
+      osc.frequency.exponentialRampToValueAtTime(38,now+.16);
+      filter.type = "lowpass"; filter.frequency.value = 520;
+      gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.11,now+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+.2);
+      osc.connect(filter);filter.connect(gain);gain.connect(audioContext.destination);
+      osc.start(now);osc.stop(now+.22);
+    } catch (_) { /* Audio is an optional enhancement. */ }
+  }
+  function interact() {
+    walker.classList.add("active","glitch");
+    scene.classList.add("shaking");
+    scene.animate([{transform:"translate(0,0)"},{transform:"translate(-5px,2px)"},{transform:"translate(4px,-2px)"},{transform:"translate(0,0)"}],{duration:260,iterations:1});
+    flash.classList.remove("on"); void flash.offsetWidth; flash.classList.add("on");
+    glitchSound();
+    window.setTimeout(()=>walker.classList.remove("active","glitch"),420);
+  }
+  walker.addEventListener("pointerenter",interact);
+  walker.addEventListener("click",interact);
+  walker.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();interact();}});
+
+  // Brief, occasional close-up; a cooldown prevents overlapping scares.
+  function jumpscare() {
+    if(document.hidden || walker.classList.contains("scare")) return;
+    walker.classList.add("scare");
+    flash.classList.remove("on");void flash.offsetWidth;flash.classList.add("on");
+    glitchSound();
+    window.setTimeout(()=>walker.classList.remove("scare"),300);
+  }
+  function scheduleScare() {
+    window.clearTimeout(scareTimer);
+    scareTimer=window.setTimeout(()=>{jumpscare();scheduleScare();},18000+Math.random()*22000);
+  }
+  scheduleScare();
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)scheduleScare();});
+})();
+</script>
+</body>
+</html>
